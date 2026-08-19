@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — ISP Man{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-9"><div class="card p-4">
+<h2 class="page-title mb-4">{{ title }}</h2>
+<form method="post">
+{{ form.hidden_tag() }}
+<div class="row g-3">
+{% if current_user.role == 'admin' %}
+<div class="col-md-6">
+{{ form.provider_id.label(class="form-label") }}
+<select class="form-select" name="provider_id" required>
+<option value="">اختر المزود</option>
+{% for p in providers %}<option value="{{ p.id }}" {% if form.provider_id.data == p.id %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+</select>
+</div>
+{% else %}<input type="hidden" name="provider_id" value="{{ current_user.provider_id }}">{% endif %}
+<div class="col-md-6">{{ form.name.label(class="form-label") }}{{ form.name(class="form-control") }}</div>
+<div class="col-md-6">{{ form.email.label(class="form-label") }}{{ form.email(class="form-control") }}</div>
+<div class="col-md-6">{{ form.phone.label(class="form-label") }}{{ form.phone(class="form-control") }}</div>
+<div class="col-12">{{ form.address.label(class="form-label") }}{{ form.address(class="form-control") }}</div>
+<div class="col-md-4">{{ form.service_type.label(class="form-label") }}{{ form.service_type(class="form-control") }}</div>
+<div class="col-md-4">{{ form.speed_mbps.label(class="form-label") }}{{ form.speed_mbps(class="form-control", step="0.01") }}</div>
+<div class="col-md-4">{{ form.monthly_price.label(class="form-label") }}{{ form.monthly_price(class="form-control", step="0.01") }}</div>
+</div>
+{% for field in form %}{% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}{% endfor %}
+<div class="mt-4 d-flex gap-2">{{ form.submit(class="btn btn-primary") }}<a class="btn btn-secondary" href="{{ url_for('clients') }}">إلغاء</a></div>
+</form>
+</div></div></div>
+{% endblock %}

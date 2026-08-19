@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}العملاء — ISP Man{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title">العملاء</h2>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-success" href="{{ url_for('export_clients') }}">تصدير CSV</a>
+        <a class="btn btn-primary" href="{{ url_for('client_add') }}">+ إضافة عميل</a>
+    </div>
+</div>
+<div class="card p-3">
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+<thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>نوع الخدمة</th><th>السرعة</th><th>السعر الشهري</th><th>المزود</th><th>إجراءات</th></tr></thead>
+<tbody>
+{% for c in clients %}
+<tr>
+<td class="fw-semibold">{{ c.name }}</td><td>{{ c.email or '—' }}</td><td>{{ c.phone or '—' }}</td>
+<td>{{ c.service_type or '—' }}</td><td>{{ "%.2f"|format(c.speed_mbps) }} Mbps</td><td>{{ "%.2f"|format(c.monthly_price) }} $</td>
+<td>{{ c.provider.name }}</td>
+<td class="text-nowrap">
+<a class="btn btn-sm btn-outline-primary" href="{{ url_for('client_edit', client_id=c.id) }}">تعديل</a>
+<form method="post" action="{{ url_for('client_delete', client_id=c.id) }}" class="d-inline">
+{{ csrf_token()|safe }}
+<button class="btn btn-sm btn-outline-danger" data-confirm="هل تريد حذف العميل؟">حذف</button>
+</form>
+</td>
+</tr>
+{% else %}<tr><td colspan="8" class="text-center py-4 text-muted">لا يوجد عملاء.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+{% endblock %}

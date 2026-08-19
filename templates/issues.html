@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}المشكلات — ISP Man{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h2 class="page-title">المشكلات</h2><a class="btn btn-primary" href="{{ url_for('issue_add') }}">+ إضافة مشكلة</a>
+</div>
+<div class="card p-3"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+<thead><tr><th>العميل</th><th>المزود</th><th>الوصف</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+<tbody>
+{% for i in issues %}
+<tr><td>{{ i.client.name }}</td><td>{{ i.provider.name }}</td><td style="min-width:260px">{{ i.description }}</td>
+<td>
+{% set label = {'open':'مفتوحة','in_progress':'قيد المعالجة','closed':'مغلقة'}[i.status] %}
+<span class="badge text-bg-{{ 'danger' if i.status == 'open' else ('warning' if i.status == 'in_progress' else 'success') }}">{{ label }}</span>
+</td>
+<td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('issue_edit', issue_id=i.id) }}">تعديل</a>
+<form method="post" action="{{ url_for('issue_delete', issue_id=i.id) }}" class="d-inline">{{ csrf_token()|safe }}<button class="btn btn-sm btn-outline-danger" data-confirm="هل تريد حذف المشكلة؟">حذف</button></form></td>
+</tr>
+{% else %}<tr><td colspan="5" class="text-center py-4 text-muted">لا توجد مشكلات.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}لوحة التحكم — ISP Man{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="page-title mb-1">لوحة التحكم</h2>
+        <p class="text-muted mb-0">
+            {% if current_user.role == 'admin' %}نظرة عامة على النظام بالكامل{% else %}نظرة عامة على بيانات مزودك{% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="row g-4">
+{% if current_user.role == 'admin' %}
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-4">
+            <div class="text-muted">إجمالي المزودين</div><div class="display-6 fw-bold">{{ stats.providers }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-4">
+            <div class="text-muted">إجمالي العملاء</div><div class="display-6 fw-bold">{{ stats.clients }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-4">
+            <div class="text-muted">إجمالي الفواتير</div><div class="display-6 fw-bold">{{ stats.bills }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-4">
+            <div class="text-muted">إجمالي المشكلات</div><div class="display-6 fw-bold">{{ stats.issues }}</div>
+        </div>
+    </div>
+{% else %}
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-4">
+            <div class="text-muted">إجمالي العملاء</div><div class="display-6 fw-bold">{{ stats.clients }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-4">
+            <div class="text-muted">الفواتير غير المدفوعة</div><div class="display-6 fw-bold">{{ stats.unpaid_bills }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-4">
+            <div class="text-muted">المشكلات المفتوحة</div><div class="display-6 fw-bold">{{ stats.open_issues }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-4">
+            <div class="text-muted">إجمالي المستحق</div><div class="display-6 fw-bold">{{ "%.2f"|format(stats.outstanding) }} $</div>
+        </div>
+    </div>
+{% endif %}
+</div>
+
+<div class="card mt-4 p-4">
+    <h5 class="fw-bold">اختصارات</h5>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{{ url_for('client_add') }}">إضافة عميل</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('bill_add') }}">إضافة فاتورة</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('issue_add') }}">إضافة مشكلة</a>
+        <a class="btn btn-outline-success" href="{{ url_for('export_clients') }}">تصدير العملاء CSV</a>
+        {% if current_user.role == 'admin' %}
+        <a class="btn btn-outline-dark" href="{{ url_for('provider_add') }}">إضافة مزود</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

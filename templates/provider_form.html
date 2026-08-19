@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — ISP Man{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<div class="card p-4">
+<h2 class="page-title mb-4">{{ title }}</h2>
+<form method="post" novalidate>
+{{ form.hidden_tag() }}
+<div class="row g-3">
+<div class="col-md-6">{{ form.name.label(class="form-label") }}{{ form.name(class="form-control") }}</div>
+<div class="col-md-6">{{ form.email.label(class="form-label") }}{{ form.email(class="form-control") }}</div>
+<div class="col-md-6">{{ form.phone.label(class="form-label") }}{{ form.phone(class="form-control") }}</div>
+<div class="col-md-6">{{ form.address.label(class="form-label") }}{{ form.address(class="form-control") }}</div>
+<div class="col-md-6">{{ form.subscription_expiry.label(class="form-label") }}{{ form.subscription_expiry(class="form-control") }}</div>
+<div class="col-12"><hr><h5>حساب مدير المزود</h5></div>
+<div class="col-md-6">{{ form.username.label(class="form-label") }}{{ form.username(class="form-control") }}</div>
+<div class="col-md-6">{{ form.password.label(class="form-label") }}{{ form.password(class="form-control") }}<div class="form-text">{{ form.password.description }}</div></div>
+</div>
+{% for field in form %}
+    {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+{% endfor %}
+<div class="mt-4 d-flex gap-2">
+{{ form.submit(class="btn btn-primary") }}
+<a class="btn btn-secondary" href="{{ url_for('providers') }}">إلغاء</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+{% endblock %}

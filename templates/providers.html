@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}المزودون — ISP Man{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title">المزودون</h2>
+    <a class="btn btn-primary" href="{{ url_for('provider_add') }}">+ إضافة مزود</a>
+</div>
+<div class="card p-3">
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+<thead><tr><th>المزود</th><th>البريد</th><th>الهاتف</th><th>اسم المستخدم</th><th>انتهاء الاشتراك</th><th>إجراءات</th></tr></thead>
+<tbody>
+{% for p in providers %}
+<tr>
+<td class="fw-semibold">{{ p.name }}</td>
+<td>{{ p.email or '—' }}</td>
+<td>{{ p.phone or '—' }}</td>
+<td>{{ p.user.username if p.user else '—' }}</td>
+<td>{{ p.subscription_expiry.strftime('%Y-%m-%d') if p.subscription_expiry else '—' }}</td>
+<td class="text-nowrap">
+<a class="btn btn-sm btn-outline-primary" href="{{ url_for('provider_edit', provider_id=p.id) }}">تعديل</a>
+<form method="post" action="{{ url_for('provider_delete', provider_id=p.id) }}" class="d-inline">
+{{ csrf_token()|safe }}
+<button class="btn btn-sm btn-outline-danger" data-confirm="سيتم حذف المزود وكل العملاء والفواتير والمشكلات التابعة له. هل أنت متأكد؟">حذف</button>
+</form>
+</td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="text-center py-4 text-muted">لا يوجد مزودون.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+{% endblock %}

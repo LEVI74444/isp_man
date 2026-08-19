@@ -1,0 +1,53 @@
+body {
+    background: #f6f8fb;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+.card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.stat-card {
+    min-height: 150px;
+}
+
+.table thead th {
+    white-space: nowrap;
+}
+
+.form-control, .form-select {
+    border-radius: .65rem;
+}
+
+.btn {
+    border-radius: .65rem;
+}
+
+.login-wrap {
+    min-height: 78vh;
+    display: grid;
+    place-items: center;
+}
+
+.login-card {
+    width: min(430px, 100%);
+}
+
+.badge {
+    font-weight: 600;
+}
+
+.page-title {
+    font-weight: 800;
+}
+
+footer {
+    color: #6c757d;
+}

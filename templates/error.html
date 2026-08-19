@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}خطأ {{ code }} — ISP Man{% endblock %}
+{% block content %}
+<div class="card p-5 text-center">
+<h1 class="display-4 fw-bold">{{ code }}</h1>
+<h3>{{ message }}</h3>
+<a class="btn btn-primary mt-3" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('login') }}">العودة</a>
+</div>
+{% endblock %}

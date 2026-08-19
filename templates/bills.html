@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}الفواتير — ISP Man{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h2 class="page-title">الفواتير</h2><a class="btn btn-primary" href="{{ url_for('bill_add') }}">+ إضافة فاتورة</a>
+</div>
+<div class="card p-3"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+<thead><tr><th>العميل</th><th>المزود</th><th>المبلغ</th><th>الشهر</th><th>السنة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+<tbody>
+{% for b in bills %}
+<tr>
+<td>{{ b.client.name }}</td><td>{{ b.provider.name }}</td><td>{{ "%.2f"|format(b.amount) }} $</td><td>{{ b.month }}</td><td>{{ b.year }}</td>
+<td><span class="badge text-bg-{{ 'success' if b.payment_status == 'paid' else 'danger' }}">{{ 'مدفوعة' if b.payment_status == 'paid' else 'غير مدفوعة' }}</span></td>
+<td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('bill_edit', bill_id=b.id) }}">تعديل</a>
+<form method="post" action="{{ url_for('bill_delete', bill_id=b.id) }}" class="d-inline">{{ csrf_token()|safe }}<button class="btn btn-sm btn-outline-danger" data-confirm="هل تريد حذف الفاتورة؟">حذف</button></form></td>
+</tr>
+{% else %}<tr><td colspan="7" class="text-center py-4 text-muted">لا توجد فواتير.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
